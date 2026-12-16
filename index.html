@@ -175,6 +175,11 @@ section{padding:130px 0}
 .dtag span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
 .dtag span:before{content:"";width:18px;height:1px;background:var(--red)}
 
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:70px 0 30px;flex-wrap:wrap}
+.mhead h3{font-weight:200;font-size:clamp(24px,2.6vw,36px)}.mhead h3 b{font-weight:500}
+.mhead p{color:var(--mut);font-size:14px;max-width:420px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:980px){.mgrid{grid-template-columns:repeat(2,1fr)}}
 /* processo */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
 .steps:before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--red),rgba(255,255,255,.08))}
@@ -283,8 +288,8 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
     </div>
     <div class="hero-media rv">
       <div class="ring b"></div><div class="ring"></div>
-      <div class="frame"><video src="media/videos/hero-teaser.mp4" poster="media/posters/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-      <div class="tag"><i></i>Projeto 3D realista<small>Deboxe Imperium · Anápolis</small></div>
+      <div class="frame" data-v="media/videos/rancho-deboxe.mp4" style="cursor:pointer"><video src="media/videos/hero-teaser.mp4" poster="media/posters/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="tag"><i></i>Projeto em destaque<small>Rancho Deboxe · Mapa 3D</small></div>
     </div>
     <div class="scroll">Role</div>
   </div>
@@ -388,7 +393,7 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
         <div class="vcard rv" data-v="media/videos/jet-bsb.mp4"><img src="media/posters/jet-bsb.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Jet BSB</h5></div></div>
         <div class="vcard rv" data-v="media/videos/jet-caldas.mp4"><img src="media/posters/jet-caldas.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D realista</small><h5>Jet Caldas</h5></div></div>
         <div class="vcard rv" data-v="media/videos/deboxe-caldas.mp4"><img src="media/posters/deboxe-caldas.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D</small><h5>Deboxe Caldas</h5></div></div>
-        <div class="vcard rv" data-v="media/videos/rancho-deboxe.mp4"><img src="media/posters/rancho-deboxe.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D</small><h5>Rancho Deboxe</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/visteon.mp4"><img src="media/posters/visteon.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Visteon Santana</h5></div></div>
       </div>
     </div>
   </section>
@@ -438,7 +443,8 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
       </div>
       <div class="dtag rv"><span>Feed 4:5</span><span>Stories 9:16</span><span>Carrossel</span><span>Identidade visual</span></div>
       <div class="camp-tabs rv" id="dtabs">
-        <button class="on" data-d="dbx">Deboxe Imperium</button>
+        <button class="on" data-d="imp">Deboxe Imperium</button>
+        <button data-d="dbx">Deboxe Anápolis</button>
         <button data-d="ecl">Camarote Deboxe Eclipse</button>
         <button data-d="lek">Camarote do Leko</button>
         <button data-d="tub">Baile do Tubarão</button>
@@ -446,6 +452,13 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
         <button data-d="car">Carrossel</button>
       </div>
       <div class="drail rv" id="drail"></div>
+      <div class="mhead rv"><h3>Motion e vídeos de <b>divulgação</b></h3><p>Anúncio de atrações, line-up e chamadas animadas para Reels e Stories.</p></div>
+      <div class="mgrid">
+        <div class="vcard rv" data-v="media/videos/m-cintia.mp4"><img src="media/posters/m-cintia.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Confirmado</small><h5>Cintia Souza · Deboxe Imperium</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/m-fafa.mp4"><img src="media/posters/m-fafa.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Confirmado</small><h5>DJ Fabrício · Deboxe Imperium</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/m-ryan.mp4"><img src="media/posters/m-ryan.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Reels</small><h5>5 músicas MC Ryan SP</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/m-anapolis.mp4"><img src="media/posters/m-anapolis.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Motion</small><h5>Deboxe Anápolis</h5></div></div>
+      </div>
     </div>
   </section>
 
@@ -532,7 +545,7 @@ function open(html){lbIn.innerHTML=html;lb.classList.add('on');document.body.sty
 function close(){lb.classList.remove('on');lbIn.innerHTML='';document.body.style.overflow=''}
 lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.querySelectorAll('.vcard').forEach(c=>c.onclick=()=>open(`<video src="${c.dataset.v}" controls autoplay playsinline></video>`));
+document.querySelectorAll('.vcard,.frame[data-v]').forEach(c=>c.onclick=()=>open(`<video src="${c.dataset.v}" controls autoplay playsinline></video>`));
 document.getElementById('gal').onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
 
 // campanhas
@@ -544,13 +557,13 @@ document.querySelectorAll('.camp-tabs button[data-c]').forEach(b=>b.onclick=()=>
 rail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
 
 // design
-const D={"dbx": [["dbx1-fd.jpg", "dbx1-st.jpg"], ["dbx2-fd.jpg", "dbx2-st.jpg"], ["dbx3-fd.jpg", "dbx3-st.jpg"], ["dbx4-fd.jpg", "dbx4-st.jpg"], ["dbx5-fd.jpg", "dbx6-fd.jpg"], ["dbx7-fd.jpg", "dbx8-fd.jpg"], ["dbx9-fd.jpg", "dbx10-fd.jpg"], ["dbx11-fd.jpg", "dbx12-fd.jpg"], ["dbx13-fd.jpg"]], "ecl": [["ecl1-fd.jpg", "ecl1-st.jpg"], ["ecl2-fd.jpg", "ecl2-st.jpg"], ["ecl3-fd.jpg", "ecl3-st.jpg"], ["ecl4-fd.jpg", "ecl4-st.jpg"], ["ecl5-fd.jpg", "ecl5-st.jpg"], ["ecl6-fd.jpg", "ecl6-st.jpg"], ["ecl7-fd.jpg", "ecl7-st.jpg"], ["ecl8-st.jpg"]], "lek": [["lek1-fd.jpg", "lek1-st.jpg"], ["lek2-fd.jpg", "lek2-st.jpg"], ["lek3-fd.jpg", "lek3-st.jpg"], ["lek4-fd.jpg", "lek4-st.jpg"], ["lek5-st.jpg", "lek6-st.jpg"]], "tub": [["tub1-fd.jpg", "tub1-st.jpg"], ["tub2-fd.jpg", "tub2-st.jpg"], ["tub3-fd.jpg", "tub3-st.jpg"], ["tub4-fd.jpg", "tub4-st.jpg"], ["tub5-fd.jpg", "tub5-st.jpg"]], "mil": [["mil1-fd.jpg", "mil1-st.jpg"], ["mil2-fd.jpg", "mil2-st.jpg"], ["mil3-fd.jpg", "mil3-st.jpg"]]};
+const D={"imp":[["imp1a-fd.jpg","imp1b-st.jpg"],["imp2a-fd.jpg","imp2b-st.jpg"],["imp3a-fd.jpg","imp3b-st.jpg"],["imp4a-st.jpg","imp4b-st.jpg"],["imp5a-fd.jpg","imp5b-st.jpg"],["imp6a-fd.jpg","imp6b-fd.jpg"],["imp7a-fd.jpg"]],"dbx": [["dbx1-fd.jpg", "dbx1-st.jpg"], ["dbx2-fd.jpg", "dbx2-st.jpg"], ["dbx3-fd.jpg", "dbx3-st.jpg"], ["dbx4-fd.jpg", "dbx4-st.jpg"], ["dbx5-fd.jpg", "dbx6-fd.jpg"], ["dbx7-fd.jpg", "dbx8-fd.jpg"], ["dbx9-fd.jpg", "dbx10-fd.jpg"], ["dbx11-fd.jpg", "dbx12-fd.jpg"], ["dbx13-fd.jpg"]], "ecl": [["ecl1-fd.jpg", "ecl1-st.jpg"], ["ecl2-fd.jpg", "ecl2-st.jpg"], ["ecl3-fd.jpg", "ecl3-st.jpg"], ["ecl4-fd.jpg", "ecl4-st.jpg"], ["ecl5-fd.jpg", "ecl5-st.jpg"], ["ecl6-fd.jpg", "ecl6-st.jpg"], ["ecl7-fd.jpg", "ecl7-st.jpg"], ["ecl8-st.jpg"]], "lek": [["lek1-fd.jpg", "lek1-st.jpg"], ["lek2-fd.jpg", "lek2-st.jpg"], ["lek3-fd.jpg", "lek3-st.jpg"], ["lek4-fd.jpg", "lek4-st.jpg"], ["lek5-st.jpg", "lek6-st.jpg"]], "tub": [["tub1-fd.jpg", "tub1-st.jpg"], ["tub2-fd.jpg", "tub2-st.jpg"], ["tub3-fd.jpg", "tub3-st.jpg"], ["tub4-fd.jpg", "tub4-st.jpg"], ["tub5-fd.jpg", "tub5-st.jpg"]], "mil": [["mil1-fd.jpg", "mil1-st.jpg"], ["mil2-fd.jpg", "mil2-st.jpg"], ["mil3-fd.jpg", "mil3-st.jpg"]]};
 const drail=document.getElementById('drail');
 function des(k){
   if(k==='car'){drail.innerHTML='<div class="carousel">'+[1,2,3,4,5,6,7].map(i=>`<img src="media/design/car${i}.jpg" alt="">`).join('')+'</div>';drail.scrollLeft=0;return}
   drail.innerHTML=D[k].map(g=>'<div class="pair">'+g.map(f=>{const st=f.includes('-st');return `<figure class="${st?'st':''}"><img src="media/design/${f}" alt="" loading="lazy"><figcaption>${st?'Stories 9:16':'Feed 4:5'}</figcaption></figure>`}).join('')+'</div>').join('');
   drail.scrollLeft=0}
-des('dbx');
+des('imp');
 document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');des(b.dataset.d)});
 drail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
 </script>
