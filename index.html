@@ -159,6 +159,22 @@ section{padding:130px 0}
 .rail img{height:min(560px,70vh);width:auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 24px 60px rgba(0,0,0,.6);cursor:zoom-in;flex:none}
 .rail::-webkit-scrollbar{height:3px}.rail::-webkit-scrollbar-thumb{background:var(--red)}
 
+
+/* design */
+.drail{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 30px;margin:0 -4vw;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.drail::-webkit-scrollbar{height:3px}.drail::-webkit-scrollbar-thumb{background:var(--red)}
+.pair{flex:none;scroll-snap-align:start;display:flex;gap:12px;align-items:flex-end;padding:18px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+.pair figure{position:relative;height:min(440px,58vh)}
+.pair img{height:100%;width:auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.55);cursor:zoom-in}
+.pair figcaption{position:absolute;left:10px;top:10px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;padding:6px 10px;border-radius:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.pair figure.st figcaption{border-color:rgba(209,15,20,.65)}
+.carousel{flex:none;display:flex;gap:3px;padding:18px;border:1px solid var(--line);border-radius:26px;position:relative}
+.carousel img{height:min(440px,58vh);width:auto;cursor:zoom-in}
+.carousel img:first-child{border-radius:14px 0 0 14px}.carousel img:last-child{border-radius:0 14px 14px 0}
+.dtag{display:flex;gap:26px;margin:-30px 0 40px;flex-wrap:wrap}
+.dtag span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.dtag span:before{content:"";width:18px;height:1px;background:var(--red)}
+
 /* processo */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
 .steps:before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--red),rgba(255,255,255,.08))}
@@ -244,6 +260,7 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
       <li><a href="#realismo">3D Realista</a></li>
       <li><a href="#videos">Vídeos</a></li>
       <li><a href="#campanhas">Campanhas</a></li>
+      <li><a href="#design">Design</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn fill" href="https://wa.me/5562999463402?text=Ol%C3%A1%2C%20JV%20Arts!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento</a>
@@ -254,7 +271,7 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
 <main id="topo">
   <div class="wrap hero">
     <div class="rv">
-      <div class="eyebrow">Estúdio criativo para eventos</div>
+      <div class="eyebrow">Estúdio de 3D e design para eventos</div>
       <img class="logo" src="media/img/logo-jv.png" alt="JV Arts">
       <h1>Transformamos o seu projeto em uma <b>experiência real</b> antes mesmo do evento acontecer.</h1>
       <p class="lead">3D realista, mapas 3D, vídeos e campanhas completas para eventos, entregues nos formatos de feed e stories. Do layout técnico à imagem que vende ingresso e fecha patrocínio.</p>
@@ -413,10 +430,27 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
     </div>
   </section>
 
+  <section id="design" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">06 · DESIGN</div><h2>Também somos <b>design</b></h2><div class="rule"></div></div>
+        <p>Além do 3D, criamos toda a comunicação do evento: identidade, lançamento, lounges, mapa de valores, line-up, regras e contagem regressiva. Cada peça sai em feed e stories.</p>
+      </div>
+      <div class="dtag rv"><span>Feed 4:5</span><span>Stories 9:16</span><span>Carrossel</span><span>Identidade visual</span></div>
+      <div class="camp-tabs rv" id="dtabs">
+        <button class="on" data-d="tub">Baile do Tubarão</button>
+        <button data-d="mil">Miller Friends</button>
+        <button data-d="dbx">Deboxe Imperium</button>
+        <button data-d="car">Carrossel</button>
+      </div>
+      <div class="drail rv" id="drail"></div>
+    </div>
+  </section>
+
   <section id="processo" style="padding-top:40px">
     <div class="wrap">
       <div class="head rv">
-        <div><div class="num">06 · PROCESSO</div><h2>Como <b>trabalhamos</b></h2><div class="rule"></div></div>
+        <div><div class="num">07 · PROCESSO</div><h2>Como <b>trabalhamos</b></h2><div class="rule"></div></div>
       </div>
       <div class="steps rv">
         <div class="step"><div class="dot">01</div><h4>Briefing</h4><p>Entendemos o evento, o público, o projeto técnico e o objetivo de venda.</p></div>
@@ -504,8 +538,20 @@ const C={ana:['00','01','02','03','04','05','06','07','08','09'],rv:['00','mock'
 const rail=document.getElementById('rail');
 function camp(k){rail.innerHTML=C[k].map(n=>`<img src="media/flyers/${k}-${n}.jpg" alt="" loading="lazy">`).join('');rail.scrollLeft=0}
 camp('ana');
-document.querySelectorAll('.camp-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.camp-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');camp(b.dataset.c)});
+document.querySelectorAll('.camp-tabs button[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.camp-tabs button[data-c]').forEach(x=>x.classList.remove('on'));b.classList.add('on');camp(b.dataset.c)});
 rail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
+
+// design
+const D={tub:5,mil:3,dbx:3};
+const drail=document.getElementById('drail');
+function des(k){
+  if(k==='car'){drail.innerHTML='<div class="carousel">'+[1,2,3,4,5,6,7].map(i=>`<img src="media/design/car${i}.jpg" alt="">`).join('')+'</div>';drail.scrollLeft=0;return}
+  let h='';for(let i=1;i<=D[k];i++)h+=`<div class="pair"><figure><img src="media/design/${k}${i}-fd.jpg" alt=""><figcaption>Feed 4:5</figcaption></figure><figure class="st"><img src="media/design/${k}${i}-st.jpg" alt=""><figcaption>Stories 9:16</figcaption></figure></div>`;
+  if(k==='dbx')h+=`<div class="pair"><figure><img src="media/design/dbx4-fd.jpg" alt=""><figcaption>Feed 4:5</figcaption></figure></div>`;
+  drail.innerHTML=h;drail.scrollLeft=0}
+des('tub');
+document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');des(b.dataset.d)});
+drail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
 </script>
 </body>
 </html>
