@@ -66,6 +66,38 @@ main,header,footer{position:relative;z-index:1}
 .hero-media .tag small{display:block;color:var(--mut);letter-spacing:.12em;font-size:10px;margin-top:2px}
 .hero-media .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;box-shadow:0 0 12px var(--red);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
+.hcar{width:min(380px,100%)}
+.htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);aspect-ratio:9/16;background:#000;cursor:grab}
+.htrack::-webkit-scrollbar{display:none}
+.hs{flex:0 0 100%;scroll-snap-align:center;position:relative}
+.hs video{width:100%;height:100%;object-fit:cover}
+.hs:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.hcap{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.hcap small{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#ff4a4f}
+.hcap b{font-weight:400;font-size:22px;letter-spacing:.02em}
+.hplay{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);cursor:pointer}
+.hplay svg{width:8px;fill:#fff}
+.hnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.hb{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;display:grid;place-items:center;cursor:pointer;transition:.3s}
+.hb:hover{border-color:var(--red);background:rgba(209,15,20,.12)}
+.hb svg{width:18px;stroke:#fff;fill:none;stroke-width:1.4}
+.hdots{display:flex;gap:8px}.hdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.4s;cursor:pointer}
+.hdots i.on{width:26px;border-radius:6px;background:var(--red)}
+.hswipe{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--mut)}
+.hand{width:34px;height:1px;background:linear-gradient(90deg,transparent,#fff);position:relative;animation:sw 1.8s ease-in-out infinite}
+.hand:after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
+@keyframes sw{0%,100%{transform:translateX(-8px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+.hcar .ring{position:absolute;inset:-22px -22px 96px;border:1px solid rgba(209,15,20,.35);border-radius:40px;pointer-events:none}
+.hcar .ring.b{inset:-46px -46px 72px;border-color:rgba(255,255,255,.06);border-radius:54px}
+.hero-media.duo{width:min(560px,100%);aspect-ratio:1/1.12;position:relative}
+.duo .fr{position:absolute;border-radius:24px;cursor:pointer;aspect-ratio:9/16;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.09);transition:transform .6s}
+.duo .fr video{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.duo .fr.a{left:0;bottom:0;width:58%;z-index:2}
+.duo .fr.b{right:0;top:0;width:50%;z-index:1}
+.duo .fr:hover{transform:translateY(-6px)}
+.duo .fr .ring{position:absolute;inset:-18px;border:1px solid rgba(209,15,20,.4);border-radius:36px;pointer-events:none}
+.duo .tag{left:-40px;bottom:40px}
+.duo .tag.t2{left:auto;right:-24px;bottom:auto;top:40px}
 .scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;color:var(--mut);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
 .scroll:after{content:"";width:1px;height:46px;background:linear-gradient(var(--red),transparent);animation:drop 2s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -226,6 +258,8 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
   .nav.open ul{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#0f0f0f;padding:30px 6vw;gap:22px;border-bottom:1px solid var(--line)}
   .hero{grid-template-columns:1fr;text-align:left;padding-top:120px;gap:70px}
   .hero-media{width:min(330px,80vw)}
+  .hero-media.duo{width:min(420px,92vw)}
+  .duo .tag{left:-6px}.duo .tag.t2{right:-6px}
   .hero-media .tag{left:-20px}
   .about,.ba-wrap,.contact{grid-template-columns:1fr}
   .services{grid-template-columns:1fr 1fr}
@@ -286,18 +320,28 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
         <a class="btn" href="#videos">Assistir vídeos</a>
       </div>
     </div>
-    <div class="hero-media rv">
+    <div class="hero-media hcar rv">
       <div class="ring b"></div><div class="ring"></div>
-      <div class="frame" data-v="media/videos/rancho-deboxe.mp4" style="cursor:pointer"><video src="media/videos/hero-teaser.mp4" poster="media/posters/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-      <div class="tag"><i></i>Projeto em destaque<small>Rancho Deboxe · Mapa 3D</small></div>
+      <div class="htrack" id="htrack">
+        <div class="hs" data-v="media/videos/mixed.mp4"><video src="media/videos/hero-mixed.mp4" poster="media/posters/hero-mixed.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="hcap"><small>Projeto 3D realista</small><b>Mixed</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
+        <div class="hs" data-v="media/videos/na-pegada.mp4"><video src="media/videos/hero-pegada.mp4" poster="media/posters/hero-pegada.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="hcap"><small>Camarote 3D realista</small><b>Na Pegada</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
+        <div class="hs" data-v="media/videos/jet-bsb.mp4"><video src="media/videos/hero-jet.mp4" poster="media/posters/hero-jet.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="hcap"><small>Projeto 3D realista</small><b>Jet BSB</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
+      </div>
+      <div class="hnav"><button class="hb" id="hprev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="hdots" id="hdots"><i class="on"></i><i></i><i></i></div>
+        <button class="hb" id="hnext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="hswipe"><span class="hand"></span>Arraste para o lado</div>
     </div>
     <div class="scroll">Role</div>
   </div>
 
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Jet BSB</span><span>Mixed</span><span>Let's Piri</span><span>FEAR</span><span>Jet Caldas</span><span>Rancho Deboxe</span><span>Super Chopp</span><span>Agroniquel</span>
-      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Jet BSB</span><span>Mixed</span><span>Let's Piri</span><span>FEAR</span><span>Jet Caldas</span><span>Rancho Deboxe</span><span>Super Chopp</span><span>Agroniquel</span>
+      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Jet BSB</span><span>Na Pegada</span><span>Mixed</span><span>Let's Piri</span><span>FEAR</span><span>Jet Caldas</span><span>Rancho Deboxe</span><span>Super Chopp</span><span>Agroniquel</span>
+      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Jet BSB</span><span>Na Pegada</span><span>Mixed</span><span>Let's Piri</span><span>FEAR</span><span>Jet Caldas</span><span>Rancho Deboxe</span><span>Super Chopp</span><span>Agroniquel</span>
     </div>
   </div>
 
@@ -390,7 +434,7 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
         <div class="vcard rv" data-v="media/videos/mixed.mp4"><img src="media/posters/mixed.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Mixed</h5></div></div>
         <div class="vcard rv" data-v="media/videos/lets-piri.mp4"><img src="media/posters/lets-piri.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Let's Piri</h5></div></div>
         <div class="vcard rv" data-v="media/videos/fear.mp4"><img src="media/posters/fear.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Projeto 3D</small><h5>FEAR</h5></div></div>
-        <div class="vcard rv" data-v="media/videos/jet-bsb.mp4"><img src="media/posters/jet-bsb.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Jet BSB</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/rancho-deboxe.mp4"><img src="media/posters/rancho-deboxe.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D</small><h5>Rancho Deboxe</h5></div></div>
         <div class="vcard rv" data-v="media/videos/jet-caldas.mp4"><img src="media/posters/jet-caldas.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D realista</small><h5>Jet Caldas</h5></div></div>
         <div class="vcard rv" data-v="media/videos/deboxe-caldas.mp4"><img src="media/posters/deboxe-caldas.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D</small><h5>Deboxe Caldas</h5></div></div>
         <div class="vcard rv" data-v="media/videos/visteon.mp4"><img src="media/posters/visteon.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Visteon Santana</h5></div></div>
@@ -546,7 +590,7 @@ function open(html){lbIn.innerHTML=html;lb.classList.add('on');document.body.sty
 function close(){lb.classList.remove('on');lbIn.innerHTML='';document.body.style.overflow=''}
 lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.querySelectorAll('.vcard,.frame[data-v]').forEach(c=>c.onclick=()=>open(`<video src="${c.dataset.v}" controls autoplay playsinline></video>`));
+document.querySelectorAll('.vcard,.fr[data-v]').forEach(c=>c.onclick=()=>open(`<video src="${c.dataset.v}" controls autoplay playsinline></video>`));
 document.getElementById('gal').onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
 
 // campanhas
@@ -569,6 +613,19 @@ function des(k){
 des('imp');
 document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');des(b.dataset.d)});
 drail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
+
+// carrossel da capa
+const ht=document.getElementById('htrack'),hd=[...document.querySelectorAll('#hdots i')];
+const hgo=i=>ht.scrollTo({left:i*ht.clientWidth,behavior:'smooth'});
+const hcur=()=>Math.round(ht.scrollLeft/ht.clientWidth);
+ht.addEventListener('scroll',()=>{const c=hcur();hd.forEach((d,i)=>d.classList.toggle('on',i===c))},{passive:true});
+hd.forEach((d,i)=>d.onclick=()=>hgo(i));
+document.getElementById('hprev').onclick=()=>hgo((hcur()+2)%3);
+document.getElementById('hnext').onclick=()=>hgo((hcur()+1)%3);
+let hdrag=null;ht.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){hdrag={x:e.clientX,l:ht.scrollLeft,m:false};ht.style.scrollSnapType='none'}});
+addEventListener('pointermove',e=>{if(hdrag){const dx=e.clientX-hdrag.x;if(Math.abs(dx)>5)hdrag.m=true;ht.scrollLeft=hdrag.l-dx}});
+addEventListener('pointerup',e=>{if(hdrag){const m=hdrag.m,dx=e.clientX-hdrag.x;ht.style.scrollSnapType='';const c=Math.round(hdrag.l/ht.clientWidth);hgo(Math.max(0,Math.min(2,c+(dx<-40?1:dx>40?-1:0))));setTimeout(()=>hdrag=null,0);if(m)ht.dataset.moved='1';else delete ht.dataset.moved}});
+document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{if(ht.dataset.moved){delete ht.dataset.moved;return}open(`<video src="${h.dataset.v}" controls autoplay playsinline></video>`)});
 </script>
 </body>
 </html>
