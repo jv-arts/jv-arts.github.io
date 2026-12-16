@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JV Arts · 3D realista, mapas e campanhas para eventos</title>
+<meta name="description" content="JV Arts: projetos 3D realistas, mapas 3D, vídeos e campanhas completas para eventos. Do layout técnico à imagem que vende ingresso.">
+<meta property="og:title" content="JV Arts · 3D realista para eventos">
+<meta property="og:description" content="Projetos 3D realistas, mapas 3D, vídeos e campanhas para eventos.">
+<meta property="og:image" content="https://jv-arts.github.io/media/img/capa.jpg">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="media/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131313; --bg2:#0d0d0d; --line:rgba(255,255,255,.09); --txt:#f4f4f4; --mut:#a3a3a3;
+  --red:#d10f14; --wine:#5a0609; --grad:linear-gradient(90deg,#5a0609,#d10f14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+
+/* riscos curvos de fundo */
+.curves{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+.curves path{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1}
+.curves path.r{stroke:rgba(209,15,20,.22)}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(13,13,13,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav img{height:38px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:#d8d8d8;position:relative;padding:6px 0}
+.nav ul a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:.35s}
+.nav ul a:hover:after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;padding:15px 28px;border-radius:40px;border:1px solid rgba(255,255,255,.22);transition:.35s;white-space:nowrap}
+.btn:hover{border-color:var(--red);background:rgba(209,15,20,.08)}
+.btn.fill{background:var(--grad);border-color:transparent;box-shadow:0 10px 40px rgba(209,15,20,.28)}
+.btn.fill:hover{box-shadow:0 14px 50px rgba(209,15,20,.45);transform:translateY(-1px)}
+.btn svg{width:15px;height:15px}
+.burger{display:none;background:none;border:0;width:34px;height:34px;cursor:pointer}
+.burger span{display:block;height:1px;background:#fff;margin:8px 0}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:60px;padding:120px 0 80px}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);font-weight:400}
+.eyebrow:before{content:"";width:48px;height:1px;background:var(--grad)}
+.hero .logo{width:min(560px,100%);margin:28px 0 26px;filter:drop-shadow(0 30px 60px rgba(209,15,20,.25))}
+.hero h1{font-weight:200;font-size:clamp(26px,3.1vw,44px);line-height:1.25;letter-spacing:.01em}
+.hero h1 b{font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#ff3a3f,#d10f14)}
+.hero p.lead{color:var(--mut);max-width:520px;margin:22px 0 38px;font-size:15px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-media{position:relative;justify-self:center;width:min(380px,100%)}
+.hero-media .frame{border-radius:26px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);aspect-ratio:9/16;background:#000}
+.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero-media .ring{position:absolute;inset:-26px;border:1px solid rgba(209,15,20,.35);border-radius:40px;pointer-events:none}
+.hero-media .ring.b{inset:-52px;border-color:rgba(255,255,255,.06);border-radius:54px}
+.hero-media .tag{position:absolute;left:-60px;bottom:60px;background:rgba(19,19,19,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.hero-media .tag small{display:block;color:var(--mut);letter-spacing:.12em;font-size:10px;margin-top:2px}
+.hero-media .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;box-shadow:0 0 12px var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;color:var(--mut);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll:after{content:"";width:1px;height:46px;background:linear-gradient(var(--red),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:rgba(0,0,0,.25)}
+.marquee .track{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:#cfcfcf;font-weight:300;display:flex;align-items:center;gap:70px}
+.marquee span:after{content:"";width:6px;height:6px;border:1px solid var(--red);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.head .num{font-size:11px;letter-spacing:.4em;color:var(--red);font-weight:500}
+.head h2{font-weight:200;font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.005em;margin-top:14px}
+.head h2 b{font-weight:500}
+.head p{color:var(--mut);max-width:430px;font-size:14px}
+.rule{height:1px;background:linear-gradient(90deg,var(--red),rgba(209,15,20,0) 70%);margin-top:22px;width:160px}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .img{position:relative}
+.about .img img{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .img:before{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid rgba(209,15,20,.4);border-radius:22px;z-index:-1}
+.about h3{font-weight:200;font-size:clamp(40px,5vw,72px);line-height:1}
+.about h3 b{font-weight:500;color:var(--red)}
+.about p{color:#c9c9c9;margin-top:26px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:1px solid var(--line)}
+.stats div{padding:24px 0 0}
+.stats strong{display:block;font-weight:200;font-size:40px;line-height:1}
+.stats strong em{font-style:normal;color:var(--red)}
+.stats span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+
+/* serviços */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{padding:44px 38px 48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:.45s}
+.svc:before{content:"";position:absolute;left:0;top:0;height:1px;width:0;background:var(--grad);transition:.6s}
+.svc:hover{background:linear-gradient(180deg,rgba(209,15,20,.07),transparent)}
+.svc:hover:before{width:100%}
+.svc .n{font-size:11px;letter-spacing:.3em;color:var(--mut)}
+.svc svg{width:34px;height:34px;stroke:var(--red);stroke-width:1.1;fill:none;margin:30px 0 22px}
+.svc h4{font-weight:500;font-size:17px;letter-spacing:.04em}
+.svc p{color:var(--mut);font-size:13.5px;margin-top:10px}
+
+/* antes/depois */
+.ba-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.ba{position:relative;aspect-ratio:9/16;max-height:82vh;border-radius:24px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);user-select:none;touch-action:pan-y;cursor:ew-resize;justify-self:center;width:min(470px,100%)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .top{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#fff;box-shadow:0 0 18px rgba(209,15,20,.9)}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(19,19,19,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.ba .knob svg{width:22px;stroke:#fff;fill:none;stroke-width:1.4}
+.ba .lb{position:absolute;top:18px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 14px;border-radius:30px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
+.ba .lb.l{left:18px}.ba .lb.r{right:18px;border-color:rgba(209,15,20,.6)}
+.ba-side h3{font-weight:200;font-size:clamp(28px,3.2vw,46px);line-height:1.15}
+.ba-side h3 b{font-weight:500}
+.ba-side p{color:var(--mut);margin:20px 0 34px;font-size:14.5px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.thumbs button{border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:9/16;cursor:pointer;padding:0;background:#000;opacity:.5;transition:.3s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--red)}
+
+/* vídeos */
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.vcard{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;cursor:pointer;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
+.vcard.wide{grid-column:span 5;aspect-ratio:21/9}
+.vcard img,.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.vcard:hover img,.vcard:hover video{transform:scale(1.05)}
+.vcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.88))}
+.vcard .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.vcard .cap small{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#ff4a4f}
+.vcard .cap h5{font-weight:500;font-size:14px;letter-spacing:.03em;margin-top:4px}
+.vcard .play{position:absolute;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);transition:.3s}
+.vcard:hover .play{background:var(--red);border-color:var(--red)}
+.vcard .play svg{width:14px;fill:#fff;margin-left:2px}
+.vcard.wide .cap{left:40px;bottom:36px}
+.vcard.wide .cap h5{font-size:22px;font-weight:300}
+
+/* galeria */
+.gal{columns:4 260px;column-gap:16px}
+.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gal img{width:100%;transition:transform 1s,filter .6s;filter:saturate(.92)}
+.gal figure:hover img{transform:scale(1.04);filter:saturate(1.1)}
+
+/* campanhas */
+.camp-tabs{display:flex;gap:12px;margin-bottom:34px}
+.camp-tabs button{background:none;color:var(--mut);border:1px solid var(--line);border-radius:30px;padding:11px 24px;font:500 11px Montserrat;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.camp-tabs button.on{color:#fff;border-color:var(--red);background:rgba(209,15,20,.1)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 26px;margin:0 -4vw;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.rail img{height:min(560px,70vh);width:auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 24px 60px rgba(0,0,0,.6);cursor:zoom-in;flex:none}
+.rail::-webkit-scrollbar{height:3px}.rail::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.steps:before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--red),rgba(255,255,255,.08))}
+.step{padding-right:34px;position:relative}
+.step .dot{width:55px;height:55px;border-radius:50%;border:1px solid rgba(209,15,20,.6);background:var(--bg);display:grid;place-items:center;font-size:12px;letter-spacing:.1em;font-weight:500;position:relative}
+.step h4{font-weight:500;font-size:15px;margin:26px 0 8px;letter-spacing:.03em}
+.step p{color:var(--mut);font-size:13.5px}
+
+/* contato */
+.contact{position:relative;border-radius:30px;overflow:hidden;padding:90px 70px;background:radial-gradient(120% 140% at 100% 0%,rgba(209,15,20,.35),transparent 55%),linear-gradient(135deg,#1a1a1a,#0c0c0c);border:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.contact h2{font-weight:200;font-size:clamp(34px,4.6vw,64px);line-height:1.05}
+.contact h2 b{font-weight:500}
+.contact p{color:#bdbdbd;margin-top:22px;max-width:480px}
+.clist{display:flex;flex-direction:column;gap:14px}
+.clist a{display:flex;align-items:center;gap:18px;padding:18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;transition:.35s;background:rgba(0,0,0,.25)}
+.clist a:hover{border-color:var(--red);transform:translateX(6px)}
+.clist svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.3;flex:none}
+.clist small{display:block;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.clist span{font-size:15px;font-weight:400}
+
+footer{border-top:1px solid var(--line);padding:46px 0;margin-top:120px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:34px;width:auto}
+footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:92vh;border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.lb .x{position:absolute;top:22px;right:26px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:200 26px Montserrat;cursor:pointer}
+.lb .x:hover{border-color:var(--red)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 14px 40px rgba(209,15,20,.45);transition:.3s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:26px;fill:#fff}
+
+@media (max-width:980px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#0f0f0f;padding:30px 6vw;gap:22px;border-bottom:1px solid var(--line)}
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:120px;gap:70px}
+  .hero-media{width:min(330px,80vw)}
+  .hero-media .tag{left:-20px}
+  .about,.ba-wrap,.contact{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr 1fr}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .vcard.wide{grid-column:span 2;aspect-ratio:16/9}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps:before{display:none}
+  .head{flex-direction:column;align-items:flex-start}
+  section{padding:90px 0}
+  .contact{padding:60px 30px}
+  .scroll{display:none}
+}
+@media (max-width:560px){
+  .services{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .stats strong{font-size:30px}
+  .gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px;border-radius:12px}
+}
+</style>
+</head>
+<body>
+
+<svg class="curves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-80 640 C 260 420, 520 820, 860 560 S 1360 260, 1560 420"/>
+  <path class="r" d="M-80 700 C 280 480, 540 880, 880 620 S 1380 320, 1560 480"/>
+  <path d="M-80 220 C 300 40, 620 420, 980 200 S 1400 -20, 1560 120"/>
+  <path d="M-80 260 C 320 90, 640 470, 1000 250 S 1420 30, 1560 170"/>
+  <path d="M200 960 C 380 700, 720 760, 900 980"/>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo"><img src="media/img/logo-jv.png" alt="JV Arts"></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#realismo">3D Realista</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li><a href="#campanhas">Campanhas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn fill" href="https://wa.me/5562999463402?text=Ol%C3%A1%2C%20JV%20Arts!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap hero">
+    <div class="rv">
+      <div class="eyebrow">Estúdio criativo para eventos</div>
+      <img class="logo" src="media/img/logo-jv.png" alt="JV Arts">
+      <h1>Transformamos o seu projeto em uma <b>experiência real</b> antes mesmo do evento acontecer.</h1>
+      <p class="lead">3D realista, mapas 3D, vídeos e campanhas completas para eventos. Do layout técnico à imagem que vende ingresso e fecha patrocínio.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#realismo">Ver o realismo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#videos">Assistir vídeos</a>
+      </div>
+    </div>
+    <div class="hero-media rv">
+      <div class="ring b"></div><div class="ring"></div>
+      <div class="frame"><video src="media/videos/hero-teaser.mp4" poster="media/posters/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="tag"><i></i>Projeto 3D realista<small>Deboxe Imperium · Anápolis</small></div>
+    </div>
+    <div class="scroll">Role</div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Caldas Paradise</span><span>Jet BSB</span><span>Brasil Center Shopping</span><span>Viva Piri</span><span>Super Chopp</span><span>Deboxe Uberaba</span><span>Agroniquel</span>
+      <span>Deboxe Imperium</span><span>Os Chegados</span><span>Caldas Paradise</span><span>Jet BSB</span><span>Brasil Center Shopping</span><span>Viva Piri</span><span>Super Chopp</span><span>Deboxe Uberaba</span><span>Agroniquel</span>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div class="img rv"><img src="media/gal/patos-14.jpg" alt="Projeto 3D realista Deboxe Imperium" loading="lazy"></div>
+      <div class="rv">
+        <div class="eyebrow">Sobre</div>
+        <h3 style="margin-top:22px">Olá, somos a <b>JV Arts</b>.</h3>
+        <p>Somos um estúdio de design dedicado a transformar ideias em criações visualmente impactantes. Com olhar apurado para a estética e compromisso com soluções criativas, unimos originalidade e técnica em cada projeto.</p>
+        <p>Do layout do evento em 3D à imagem realista com público, luz e cenografia, passando por mapas, vídeos, identidade visual e toda a campanha de divulgação: entregamos o material que faz o cliente enxergar o evento pronto e comprar a ideia.</p>
+        <div class="stats">
+          <div><strong>3D<em>+</em></strong><span>Realismo</span></div>
+          <div><strong>360<em>°</em></strong><span>Campanhas</span></div>
+          <div><strong>9<em>:</em>16</strong><span>Feito para o feed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">01 · SERVIÇOS</div><h2>O que a <b>JV Arts</b> faz</h2><div class="rule"></div></div>
+        <p>Cada entrega pensada para vender: ingresso, lounge, camarote, patrocínio e a aprovação do cliente.</p>
+      </div>
+      <div class="services rv">
+        <div class="svc"><div class="n">01</div>
+          <svg viewBox="0 0 40 40"><path d="M20 4 35 12v16L20 36 5 28V12z"/><path d="M5 12l15 8 15-8M20 20v16"/></svg>
+          <h4>Projeto 3D realista</h4><p>O seu evento como foto: estrutura, luz, palco, efeitos e público lotado, fiel ao projeto técnico.</p></div>
+        <div class="svc"><div class="n">02</div>
+          <svg viewBox="0 0 40 40"><path d="M4 10l10-4 12 4 10-4v24l-10 4-12-4-10 4z"/><path d="M14 6v24M26 10v24"/></svg>
+          <h4>Mapas 3D de eventos</h4><p>Mapas de setores, lounges, camarotes e mesas com numeração, valores e identidade do evento.</p></div>
+        <div class="svc"><div class="n">03</div>
+          <svg viewBox="0 0 40 40"><rect x="4" y="9" width="24" height="22" rx="3"/><path d="M28 16l8-5v18l-8-5"/></svg>
+          <h4>Vídeos e animação 3D</h4><p>Tour pelo evento, vídeos realistas com câmera cinematográfica e motion design para as redes.</p></div>
+        <div class="svc"><div class="n">04</div>
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 5c-6 8-6 22 0 30M20 5c6 8 6 22 0 30M5 20h30"/></svg>
+          <h4>Identidade visual</h4><p>Logo, conceito e linguagem visual completa para eventos, marcas e campanhas.</p></div>
+        <div class="svc"><div class="n">05</div>
+          <svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="4"/><path d="M15 9h10M14 16h12v12H14z"/></svg>
+          <h4>Campanhas de divulgação</h4><p>Feed, stories, virada de lote, line-up, contagem regressiva e todo o calendário do evento.</p></div>
+        <div class="svc"><div class="n">06</div>
+          <svg viewBox="0 0 40 40"><path d="M6 6h28v20H6z"/><path d="M14 26l-4 9M26 26l4 9M6 13h28"/></svg>
+          <h4>Impressos e cenografia</h4><p>Lonas, painéis, backdrops, PVC, pulseiras e peças para o evento físico.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="realismo">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">02 · 3D REALISTA</div><h2>Do <b>3D</b> à <b>foto real</b></h2><div class="rule"></div></div>
+        <p>Arraste a barra e compare o modelo 3D do projeto com a imagem realista final.</p>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba rv" id="ba">
+          <img id="ba3d" src="media/ba/12-3d.jpg" alt="Modelo 3D">
+          <img id="baReal" class="top" src="media/ba/12-real.jpg" alt="Imagem realista">
+          <div class="bar" id="baBar"></div>
+          <div class="knob" id="baKnob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          <span class="lb l">3D</span><span class="lb r">Realista</span>
+        </div>
+        <div class="ba-side rv">
+          <div class="eyebrow">Deboxe Imperium · Patos de Minas</div>
+          <h3 style="margin-top:20px">O cliente vê o evento <b>pronto</b>, lotado e iluminado, meses antes.</h3>
+          <p>Partimos do projeto 3D com as medidas reais e entregamos imagens com fotorrealismo: estrutura, palco, LED, lasers, CO2 e público, mantendo câmera e cenografia idênticas ao projeto.</p>
+          <div class="thumbs" id="thumbs">
+            <button class="on" data-n="12"><img src="media/ba/12-real.jpg" alt=""></button>
+            <button data-n="25"><img src="media/ba/25-real.jpg" alt=""></button>
+            <button data-n="36"><img src="media/ba/36-real.jpg" alt=""></button>
+            <button data-n="42"><img src="media/ba/42-real.jpg" alt=""></button>
+            <button data-n="31"><img src="media/ba/31-real.jpg" alt=""></button>
+            <button data-n="11"><img src="media/ba/11-real.jpg" alt=""></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">03 · VÍDEOS</div><h2>Projetos em <b>movimento</b></h2><div class="rule"></div></div>
+        <p>Tours 3D realistas e mapas animados. Toque para assistir com som.</p>
+      </div>
+      <div class="vgrid">
+        <div class="vcard rv" data-v="media/videos/os-chegados.mp4"><img src="media/posters/os-chegados.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Réveillon Os Chegados</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/caldas-paradise.mp4"><img src="media/posters/caldas-paradise.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Caldas Paradise</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/deboxe-anapolis.mp4"><img src="media/posters/deboxe-anapolis.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Deboxe Imperium Anápolis</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/jet-bsb.mp4"><img src="media/posters/jet-bsb.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>3D realista</small><h5>Jet BSB</h5></div></div>
+        <div class="vcard rv" data-v="media/videos/deboxe-uberaba.mp4"><img src="media/posters/deboxe-uberaba.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D</small><h5>Deboxe Uberaba</h5></div></div>
+        <div class="vcard wide rv" data-v="media/videos/brasil-center-shopping.mp4"><img src="media/posters/brasil-center-shopping.jpg" alt=""><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></div><div class="cap"><small>Mapa 3D realista</small><h5>Brasil Center Shopping</h5></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">04 · GALERIA</div><h2>Imagens <b>realistas</b></h2><div class="rule"></div></div>
+        <p>Palco, pista, lounges, entrada e áreas de apoio. Cada ângulo do evento, pronto para divulgar.</p>
+      </div>
+      <div class="gal" id="gal">
+        <figure class="rv"><img src="media/gal/patos-10.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-1.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-37.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-23.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-43.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-20.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-28.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-39.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-34.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-22.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-41.jpg" alt="" loading="lazy"></figure>
+        <figure class="rv"><img src="media/gal/patos-35.jpg" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="campanhas" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">05 · CAMPANHAS</div><h2>Campanha <b>completa</b> de evento</h2><div class="rule"></div></div>
+        <p>Identidade, mockups, lounges, virada de lote, line-up e contagem regressiva. Tudo na mesma linguagem visual.</p>
+      </div>
+      <div class="camp-tabs rv">
+        <button class="on" data-c="ana">Deboxe Anápolis</button>
+        <button data-c="rv">Deboxe Rio Verde</button>
+      </div>
+      <div class="rail rv" id="rail"></div>
+    </div>
+  </section>
+
+  <section id="processo" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv">
+        <div><div class="num">06 · PROCESSO</div><h2>Como <b>trabalhamos</b></h2><div class="rule"></div></div>
+      </div>
+      <div class="steps rv">
+        <div class="step"><div class="dot">01</div><h4>Briefing</h4><p>Entendemos o evento, o público, o projeto técnico e o objetivo de venda.</p></div>
+        <div class="step"><div class="dot">02</div><h4>Conceito e 3D</h4><p>Modelamos a estrutura e definimos ângulos, luz e linguagem visual.</p></div>
+        <div class="step"><div class="dot">03</div><h4>Realismo e vídeo</h4><p>Transformamos cada cena em imagem real e em vídeo para as redes.</p></div>
+        <div class="step"><div class="dot">04</div><h4>Ajustes e entrega</h4><p>Refinamos com o seu feedback e entregamos tudo pronto para divulgar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:40px">
+    <div class="wrap">
+      <div class="contact rv">
+        <div>
+          <div class="eyebrow">Contato</div>
+          <h2 style="margin-top:22px">Vamos dar vida ao <b>seu evento</b>?</h2>
+          <p>Mande o projeto, a data e o que você precisa. Respondemos com a proposta.</p>
+        </div>
+        <div class="clist">
+          <a href="https://wa.me/5562999463402?text=Ol%C3%A1%2C%20JV%20Arts!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>
+            <div><small>WhatsApp</small><span>(62) 99946-3402</span></div></a>
+          <a href="https://instagram.com/jvarts62" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
+            <div><small>Instagram</small><span>@jvarts62</span></div></a>
+          <a href="mailto:joaovitormoura1228@gmail.com">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div><small>E-mail</small><span>joaovitormoura1228@gmail.com</span></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/img/logo-jv.png" alt="JV Arts">
+    <p>© <span id="y"></span> JV Arts · 3D realista para eventos</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5562999463402?text=Ol%C3%A1%2C%20JV%20Arts!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg>
+</a>
+
+<div class="lb" id="lb"><button class="x" aria-label="Fechar">×</button><div id="lbIn"></div></div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+document.querySelectorAll('.nav ul a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// antes/depois
+const ba=document.getElementById('ba'),top_=document.getElementById('baReal'),bar=document.getElementById('baBar'),knob=document.getElementById('baKnob');
+function setP(p){p=Math.max(0,Math.min(100,p));top_.style.clipPath=`inset(0 0 0 ${p}%)`;bar.style.left=knob.style.left=p+'%'}
+let drag=false;
+const mv=e=>{const r=ba.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setP(x/r.width*100)};
+ba.addEventListener('pointerdown',e=>{drag=true;mv(e)});
+addEventListener('pointerup',()=>drag=false);
+ba.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ba.addEventListener('touchmove',e=>mv(e),{passive:true});
+document.querySelectorAll('#thumbs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const n=b.dataset.n;document.getElementById('ba3d').src=`media/ba/${n}-3d.jpg`;top_.src=`media/ba/${n}-real.jpg`;setP(50)});
+// animação inicial do slider
+let t0=null;const intro=t=>{if(!t0)t0=t;const k=(t-t0)/2200;if(k<1&&!drag){setP(50+28*Math.sin(k*Math.PI*2)*(1-k));requestAnimationFrame(intro)}else if(!drag)setP(50)};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){requestAnimationFrame(intro);o.disconnect()}},{threshold:.5}).observe(ba);
+
+// lightbox
+const lb=document.getElementById('lb'),lbIn=document.getElementById('lbIn');
+function open(html){lbIn.innerHTML=html;lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');lbIn.innerHTML='';document.body.style.overflow=''}
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('.vcard').forEach(c=>c.onclick=()=>open(`<video src="${c.dataset.v}" controls autoplay playsinline></video>`));
+document.getElementById('gal').onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
+
+// campanhas
+const C={ana:['00','01','02','03','04','05','06','07','08','09'],rv:['00','mock','01','02','03','04','05','06','07','08']};
+const rail=document.getElementById('rail');
+function camp(k){rail.innerHTML=C[k].map(n=>`<img src="media/flyers/${k}-${n}.jpg" alt="" loading="lazy">`).join('');rail.scrollLeft=0}
+camp('ana');
+document.querySelectorAll('.camp-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.camp-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');camp(b.dataset.c)});
+rail.onclick=e=>{if(e.target.tagName==='IMG')open(`<img src="${e.target.src}">`)};
+</script>
+</body>
+</html>
