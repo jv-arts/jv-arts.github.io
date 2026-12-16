@@ -42,7 +42,7 @@ main,header,footer{position:relative;z-index:1}
 .nav ul a:hover:after{width:100%}
 .btn{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;padding:15px 28px;border-radius:40px;border:1px solid rgba(255,255,255,.22);transition:.35s;white-space:nowrap}
 .btn:hover{border-color:var(--red);background:rgba(209,15,20,.08)}
-.btn.fill{background:var(--grad);border-color:transparent;box-shadow:0 10px 40px rgba(209,15,20,.28)}
+.btn.fill{background:var(--grad);background-origin:border-box;border-color:transparent;box-shadow:0 10px 40px rgba(209,15,20,.28)}
 .btn.fill:hover{box-shadow:0 14px 50px rgba(209,15,20,.45);transform:translateY(-1px)}
 .btn svg{width:15px;height:15px}
 .burger{display:none;background:none;border:0;width:34px;height:34px;cursor:pointer}
@@ -83,7 +83,7 @@ main,header,footer{position:relative;z-index:1}
 .hb svg{width:18px;stroke:#fff;fill:none;stroke-width:1.4}
 .hdots{display:flex;gap:8px}.hdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.4s;cursor:pointer}
 .hdots i.on{width:26px;border-radius:6px;background:var(--red)}
-.hswipe{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--mut)}
+.hswipe{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:9.5px;letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;color:var(--mut)}
 .hand{width:34px;height:1px;background:linear-gradient(90deg,transparent,#fff);position:relative;animation:sw 1.8s ease-in-out infinite}
 .hand:after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
 @keyframes sw{0%,100%{transform:translateX(-8px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
@@ -278,6 +278,7 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
   .stats strong{font-size:30px}
   .gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px;border-radius:12px}
 }
+#hnext{animation:hpulse 2.2s ease-in-out infinite}@keyframes hpulse{0%,100%{box-shadow:0 0 0 0 rgba(209,15,20,.55)}60%{box-shadow:0 0 0 12px rgba(209,15,20,0)}}
 </style>
 </head>
 <body>
@@ -323,6 +324,8 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
     <div class="hero-media hcar rv">
       <div class="ring b"></div><div class="ring"></div>
       <div class="htrack" id="htrack">
+        <div class="hs" data-v="media/videos/rancho-deboxe.mp4"><video src="media/videos/hero-rancho.mp4" poster="media/posters/hero-rancho.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="hcap"><small>Projeto 3D realista</small><b>Rancho Deboxe</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
         <div class="hs" data-v="media/videos/mixed.mp4"><video src="media/videos/hero-mixed.mp4" poster="media/posters/hero-mixed.jpg" autoplay muted loop playsinline preload="metadata"></video>
           <div class="hcap"><small>Projeto 3D realista</small><b>Mixed</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
         <div class="hs" data-v="media/videos/na-pegada.mp4"><video src="media/videos/hero-pegada.mp4" poster="media/posters/hero-pegada.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -331,9 +334,9 @@ footer p{font-size:11px;letter-spacing:.2em;color:var(--mut);text-transform:uppe
           <div class="hcap"><small>Projeto 3D realista</small><b>Jet BSB</b><span class="hplay"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg> Assistir</span></div></div>
       </div>
       <div class="hnav"><button class="hb" id="hprev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <div class="hdots" id="hdots"><i class="on"></i><i></i><i></i></div>
+        <div class="hdots" id="hdots"><i class="on"></i><i></i><i></i><i></i></div>
         <button class="hb" id="hnext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-      <div class="hswipe"><span class="hand"></span>Arraste para o lado</div>
+      <div class="hswipe"><span class="hand"></span>Clique na setinha para ver o próximo</div>
     </div>
     <div class="scroll">Role</div>
   </div>
@@ -620,11 +623,11 @@ const hgo=i=>ht.scrollTo({left:i*ht.clientWidth,behavior:'smooth'});
 const hcur=()=>Math.round(ht.scrollLeft/ht.clientWidth);
 ht.addEventListener('scroll',()=>{const c=hcur();hd.forEach((d,i)=>d.classList.toggle('on',i===c))},{passive:true});
 hd.forEach((d,i)=>d.onclick=()=>hgo(i));
-document.getElementById('hprev').onclick=()=>hgo((hcur()+2)%3);
-document.getElementById('hnext').onclick=()=>hgo((hcur()+1)%3);
+document.getElementById('hprev').onclick=()=>hgo((hcur()+hd.length-1)%hd.length);
+document.getElementById('hnext').onclick=()=>hgo((hcur()+1)%hd.length);
 let hdrag=null;ht.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){hdrag={x:e.clientX,l:ht.scrollLeft,m:false};ht.style.scrollSnapType='none'}});
 addEventListener('pointermove',e=>{if(hdrag){const dx=e.clientX-hdrag.x;if(Math.abs(dx)>5)hdrag.m=true;ht.scrollLeft=hdrag.l-dx}});
-addEventListener('pointerup',e=>{if(hdrag){const m=hdrag.m,dx=e.clientX-hdrag.x;ht.style.scrollSnapType='';const c=Math.round(hdrag.l/ht.clientWidth);hgo(Math.max(0,Math.min(2,c+(dx<-40?1:dx>40?-1:0))));setTimeout(()=>hdrag=null,0);if(m)ht.dataset.moved='1';else delete ht.dataset.moved}});
+addEventListener('pointerup',e=>{if(hdrag){const m=hdrag.m,dx=e.clientX-hdrag.x;ht.style.scrollSnapType='';const c=Math.round(hdrag.l/ht.clientWidth);hgo(Math.max(0,Math.min(hd.length-1,c+(dx<-40?1:dx>40?-1:0))));setTimeout(()=>hdrag=null,0);if(m)ht.dataset.moved='1';else delete ht.dataset.moved}});
 document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{if(ht.dataset.moved){delete ht.dataset.moved;return}open(`<video src="${h.dataset.v}" controls autoplay playsinline></video>`)});
 </script>
 </body>
